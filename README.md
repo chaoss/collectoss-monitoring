@@ -4,6 +4,7 @@ This repo contains a container stack (works with docker/podman compose) which se
 This includes:
 - monitoring the augur postgres database (requires a user with access)
 - monitoring celery tasks through flower (requires the flower interface to be up)
+- monitoring 8Knot query metrics (requires 8Knot's `/metrics` endpoint and `QUERY_METRICS_TOKEN`)
 
 
 ![A screenshot of the dashboard](./docs/screenshot.png)
@@ -13,8 +14,9 @@ This includes:
 ## Setup:
 1. clone the repo
 2. create a .env file containing your Augur DB credentials and preferred grafana login. A template is available in `.env.sample`
-3.  (optional) for host metrics on debian systems, install the package `prometheus-node-exporter`
-4. do `podman compose up -d` or `docker compose up -d` from the root of the repo to start the monitoring stack
+3. create a local `eightknot_metrics_token` file containing the bearer token matching 8Knot's `QUERY_METRICS_TOKEN` (do not commit this file; Prometheus mounts it read-only at `/etc/prometheus/eightknot_metrics_token`, or override its host path with `EIGHTKNOT_METRICS_TOKEN_FILE` in `.env` — an empty file is fine if 8Knot is not monitored)
+4. (optional) for host metrics on debian systems, install the package `prometheus-node-exporter`
+5. do `podman compose up -d` or `docker compose up -d` from the root of the repo to start the monitoring stack
    - if you have a .env file with a different name than `.env`, you'll probably want to include `--env-file=<your env file>` in the command.
 
 ## Viewing the Dashboards:
@@ -39,5 +41,7 @@ In addition to some useful off the shelf dashboards for monitoring things like C
 This uses https://github.com/albertodonato/query-exporter to make the results of postgres queries available to prometheus, which checks them periodically and stores the data for grafana to visualize.
 
 Grafana also has a built-in postgres module for making queries that do not need time-series data to be stored by Prometheus. This is useful for one-off things that can just be regularly updated, such as a list of repos currently being processed (coming soon).
+
+The **8Knot Query Metrics** dashboard visualizes per-stage query latencies, query throughput, and the most-searched repositories and organizations scraped from 8Knot's `/metrics` endpoint (`host.containers.internal:8080` by default in `prometheus.yml`).
 
 
