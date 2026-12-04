@@ -23,11 +23,15 @@ services:
 
   prometheus:
     image: prom/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=31d
     ports:
       - 9090:9090
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:z
-      - ${EIGHTKNOT_METRICS_TOKEN_FILE:-./eightknot_metrics_token}:/etc/prometheus/eightknot_metrics_token:ro,z
+      - ${EIGHTKNOT_METRICS_TOKEN_FILE:-./eightknot_metrics_token.example}:/etc/prometheus/eightknot_metrics_token:ro,z
       - prometheus_data:/prometheus
     extra_hosts:
       - "host.containers.internal:host-gateway"

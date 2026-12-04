@@ -14,7 +14,7 @@ This includes:
 ## Setup:
 1. clone the repo
 2. create a .env file containing your Augur DB credentials and preferred grafana login. A template is available in `.env.sample`
-3. create a local `eightknot_metrics_token` file containing the bearer token matching 8Knot's `QUERY_METRICS_TOKEN` (do not commit this file; Prometheus mounts it read-only at `/etc/prometheus/eightknot_metrics_token`, or override its host path with `EIGHTKNOT_METRICS_TOKEN_FILE` in `.env` — an empty file is fine if 8Knot is not monitored)
+3. (optional) to scrape 8Knot query metrics, create a local `eightknot_metrics_token` file (gitignored) containing the bearer token matching 8Knot's `QUERY_METRICS_TOKEN` and set `EIGHTKNOT_METRICS_TOKEN_FILE=./eightknot_metrics_token` in `.env`. By default, Prometheus mounts the checked-in `eightknot_metrics_token.example` placeholder read-only at `/etc/prometheus/eightknot_metrics_token`, so existing setups not monitoring 8Knot work without creating a token file.
 4. (optional) for host metrics on debian systems, install the package `prometheus-node-exporter`
 5. do `podman compose up -d` or `docker compose up -d` from the root of the repo to start the monitoring stack
    - if you have a .env file with a different name than `.env`, you'll probably want to include `--env-file=<your env file>` in the command.

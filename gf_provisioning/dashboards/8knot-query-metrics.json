@@ -39,7 +39,7 @@
         "type": "prometheus",
         "uid": "augur_prometheus_01"
       },
-      "description": "Top 15 most-searched repositories of all time.",
+      "description": "Top 15 most-searched repositories by recorded all-time search count since query-metrics instrumentation began (excludes searches prior to instrumentation).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -117,7 +117,7 @@
         "type": "prometheus",
         "uid": "augur_prometheus_01"
       },
-      "description": "Top 15 most-searched organizations of all time.",
+      "description": "Top 15 most-searched organizations by recorded all-time search count since query-metrics instrumentation began (excludes searches prior to instrumentation).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -186,7 +186,7 @@
         "type": "prometheus",
         "uid": "augur_prometheus_01"
       },
-      "description": "Top 15 most-searched repositories over the last 30 days.",
+      "description": "Estimated searches over the last 30 days using Prometheus increase() on retained samples of exported top-50-by-all-time repositories. Values are extrapolated estimates rounded to whole numbers; searches before a repository's first export or for repositories outside the all-time top 50 are not included.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -247,7 +247,7 @@
           "refId": "A"
         }
       ],
-      "title": "Top 15 Repositories (Last 30 Days)",
+      "title": "Top 15 Repositories (Last 30 Days, Est.)",
       "transformations": [
         {
           "id": "renameByRegex",
@@ -264,7 +264,7 @@
         "type": "prometheus",
         "uid": "augur_prometheus_01"
       },
-      "description": "Top 15 most-searched organizations over the last 30 days.",
+      "description": "Estimated searches over the last 30 days using Prometheus increase() on retained samples of exported top-50-by-all-time organizations. Values are extrapolated estimates rounded to whole numbers; searches before an organization's first export or for organizations outside the all-time top 50 are not included.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -325,7 +325,7 @@
           "refId": "A"
         }
       ],
-      "title": "Top 15 Organizations (Last 30 Days)",
+      "title": "Top 15 Organizations (Last 30 Days, Est.)",
       "type": "bargauge"
     },
     {
