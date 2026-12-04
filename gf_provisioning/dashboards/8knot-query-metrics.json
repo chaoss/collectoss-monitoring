@@ -57,7 +57,7 @@
               }
             ]
           },
-          "unit": "locale"
+          "unit": "none"
         },
         "overrides": []
       },
@@ -101,6 +101,15 @@
         }
       ],
       "title": "Top 15 Repositories (All Time)",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^https://github\\.com/(.*)$",
+            "renamePattern": "GH:$1"
+          }
+        }
+      ],
       "type": "bargauge"
     },
     {
@@ -126,7 +135,7 @@
               }
             ]
           },
-          "unit": "locale"
+          "unit": "none"
         },
         "overrides": []
       },
@@ -195,7 +204,7 @@
               }
             ]
           },
-          "unit": "locale"
+          "unit": "none"
         },
         "overrides": []
       },
@@ -239,6 +248,15 @@
         }
       ],
       "title": "Top 15 Repositories (Last 30 Days)",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^https://github\\.com/(.*)$",
+            "renamePattern": "GH:$1"
+          }
+        }
+      ],
       "type": "bargauge"
     },
     {
@@ -264,7 +282,7 @@
               }
             ]
           },
-          "unit": "locale"
+          "unit": "none"
         },
         "overrides": []
       },
