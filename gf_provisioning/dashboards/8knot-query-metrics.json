@@ -37,312 +37,398 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Top 15 most-searched repositories by recorded all-time search count since query-metrics instrumentation began (excludes searches prior to instrumentation).",
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "continuous-BlPu"
-          },
           "decimals": 0,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
+          "unit": "none",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Repository"
+            },
+            "properties": [
               {
-                "color": "blue",
-                "value": null
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "^https://github\\.com/(.*)$",
+                      "result": {
+                        "text": "GH:$1"
+                      }
+                    }
+                  }
+                ]
               }
             ]
           },
-          "unit": "none"
-        },
-        "overrides": []
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Searches"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 22,
-        "w": 12,
+        "h": 17,
+        "w": 6,
         "x": 0,
         "y": 1
       },
       "id": 2,
       "options": {
-        "displayMode": "gradient",
-        "maxVizHeight": 42,
-        "minVizHeight": 38,
-        "minVizWidth": 75,
-        "namePlacement": "top",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
+        "cellHeight": "sm",
+        "showHeader": true,
+        "footer": {
+          "show": false
         },
-        "showUnfilled": true,
-        "sizing": "manual",
-        "text": {
-          "titleSize": 14,
-          "valueSize": 16
-        },
-        "valueMode": "color"
+        "sortBy": [
+          {
+            "displayName": "Searches",
+            "desc": true
+          }
+        ]
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "sort_desc(topk(15, eightknot_searches_total{kind=\"repo\"}))",
           "instant": true,
-          "legendFormat": "{{name}}",
           "range": false,
-          "refId": "A"
+          "refId": "A",
+          "format": "table"
         }
       ],
       "title": "Top 15 Repositories (All Time)",
       "transformations": [
         {
-          "id": "renameByRegex",
+          "id": "organize",
           "options": {
-            "regex": "^https://github\\.com/(.*)$",
-            "renamePattern": "GH:$1"
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "kind": true
+            },
+            "indexByName": {
+              "name": 0,
+              "Value": 1
+            },
+            "renameByName": {
+              "name": "Repository",
+              "Value": "Searches"
+            }
           }
         }
       ],
-      "type": "bargauge"
+      "type": "table"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Top 15 most-searched organizations by recorded all-time search count since query-metrics instrumentation began (excludes searches prior to instrumentation).",
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "continuous-BlPu"
-          },
           "decimals": 0,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
+          "unit": "none",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Searches"
+            },
+            "properties": [
               {
-                "color": "blue",
-                "value": null
+                "id": "custom.width",
+                "value": 90
               }
             ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
+          }
+        ]
       },
       "gridPos": {
-        "h": 22,
-        "w": 12,
-        "x": 12,
+        "h": 17,
+        "w": 6,
+        "x": 6,
         "y": 1
       },
       "id": 3,
       "options": {
-        "displayMode": "gradient",
-        "maxVizHeight": 42,
-        "minVizHeight": 38,
-        "minVizWidth": 75,
-        "namePlacement": "top",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
+        "cellHeight": "sm",
+        "showHeader": true,
+        "footer": {
+          "show": false
         },
-        "showUnfilled": true,
-        "sizing": "manual",
-        "text": {
-          "titleSize": 14,
-          "valueSize": 16
-        },
-        "valueMode": "color"
+        "sortBy": [
+          {
+            "displayName": "Searches",
+            "desc": true
+          }
+        ]
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "sort_desc(topk(15, eightknot_searches_total{kind=\"org\"}))",
           "instant": true,
-          "legendFormat": "{{name}}",
           "range": false,
-          "refId": "A"
+          "refId": "A",
+          "format": "table"
         }
       ],
       "title": "Top 15 Organizations (All Time)",
-      "type": "bargauge"
+      "type": "table",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "kind": true
+            },
+            "indexByName": {
+              "name": 0,
+              "Value": 1
+            },
+            "renameByName": {
+              "name": "Organization",
+              "Value": "Searches"
+            }
+          }
+        }
+      ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Estimated searches over the last 30 days using Prometheus increase() on retained samples of exported top-50-by-all-time repositories. Values are extrapolated estimates rounded to whole numbers; searches before a repository's first export or for repositories outside the all-time top 50 are not included.",
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
           "decimals": 0,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
+          "unit": "none",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Repository"
+            },
+            "properties": [
               {
-                "color": "green",
-                "value": null
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "^https://github\\.com/(.*)$",
+                      "result": {
+                        "text": "GH:$1"
+                      }
+                    }
+                  }
+                ]
               }
             ]
           },
-          "unit": "none"
-        },
-        "overrides": []
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Searches"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 22,
-        "w": 12,
-        "x": 0,
-        "y": 23
+        "h": 17,
+        "w": 6,
+        "x": 12,
+        "y": 1
       },
       "id": 4,
       "options": {
-        "displayMode": "gradient",
-        "maxVizHeight": 42,
-        "minVizHeight": 38,
-        "minVizWidth": 75,
-        "namePlacement": "top",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
+        "cellHeight": "sm",
+        "showHeader": true,
+        "footer": {
+          "show": false
         },
-        "showUnfilled": true,
-        "sizing": "manual",
-        "text": {
-          "titleSize": 14,
-          "valueSize": 16
-        },
-        "valueMode": "color"
+        "sortBy": [
+          {
+            "displayName": "Searches",
+            "desc": true
+          }
+        ]
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "sort_desc(topk(15, increase(eightknot_searches_total{kind=\"repo\"}[30d])))",
           "instant": true,
-          "legendFormat": "{{name}}",
           "range": false,
-          "refId": "A"
+          "refId": "A",
+          "format": "table"
         }
       ],
       "title": "Top 15 Repositories (Last 30 Days, Est.)",
       "transformations": [
         {
-          "id": "renameByRegex",
+          "id": "organize",
           "options": {
-            "regex": "^https://github\\.com/(.*)$",
-            "renamePattern": "GH:$1"
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "kind": true
+            },
+            "indexByName": {
+              "name": 0,
+              "Value": 1
+            },
+            "renameByName": {
+              "name": "Repository",
+              "Value": "Searches"
+            }
           }
         }
       ],
-      "type": "bargauge"
+      "type": "table"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Estimated searches over the last 30 days using Prometheus increase() on retained samples of exported top-50-by-all-time organizations. Values are extrapolated estimates rounded to whole numbers; searches before an organization's first export or for organizations outside the all-time top 50 are not included.",
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
           "decimals": 0,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
+          "unit": "none",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Searches"
+            },
+            "properties": [
               {
-                "color": "green",
-                "value": null
+                "id": "custom.width",
+                "value": 90
               }
             ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
+          }
+        ]
       },
       "gridPos": {
-        "h": 22,
-        "w": 12,
-        "x": 12,
-        "y": 23
+        "h": 17,
+        "w": 6,
+        "x": 18,
+        "y": 1
       },
       "id": 5,
       "options": {
-        "displayMode": "gradient",
-        "maxVizHeight": 42,
-        "minVizHeight": 38,
-        "minVizWidth": 75,
-        "namePlacement": "top",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
+        "cellHeight": "sm",
+        "showHeader": true,
+        "footer": {
+          "show": false
         },
-        "showUnfilled": true,
-        "sizing": "manual",
-        "text": {
-          "titleSize": 14,
-          "valueSize": 16
-        },
-        "valueMode": "color"
+        "sortBy": [
+          {
+            "displayName": "Searches",
+            "desc": true
+          }
+        ]
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "sort_desc(topk(15, increase(eightknot_searches_total{kind=\"org\"}[30d])))",
           "instant": true,
-          "legendFormat": "{{name}}",
           "range": false,
-          "refId": "A"
+          "refId": "A",
+          "format": "table"
         }
       ],
       "title": "Top 15 Organizations (Last 30 Days, Est.)",
-      "type": "bargauge"
+      "type": "table",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "kind": true
+            },
+            "indexByName": {
+              "name": 0,
+              "Value": 1
+            },
+            "renameByName": {
+              "name": "Organization",
+              "Value": "Searches"
+            }
+          }
+        }
+      ]
     },
     {
       "collapsed": false,
@@ -350,7 +436,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 45
+        "y": 18
       },
       "id": 6,
       "panels": [],
@@ -360,7 +446,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Rate of completed query stage executions per stage and query function.",
       "fieldConfig": {
@@ -419,7 +505,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 46
+        "y": 19
       },
       "id": 7,
       "options": {
@@ -442,7 +528,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "sum by (stage, query) (rate(eightknot_query_stage_seconds_count{stage=~\"$stage\"}[$__rate_interval]))",
@@ -461,7 +547,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 54
+        "y": 27
       },
       "id": 8,
       "panels": [],
@@ -472,7 +558,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "Median (p50) latency over time per query for stage $stage.",
       "fieldConfig": {
@@ -531,7 +617,7 @@
         "h": 9,
         "w": 12,
         "x": 0,
-        "y": 55
+        "y": 28
       },
       "id": 9,
       "options": {
@@ -554,7 +640,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.5, sum by (le, query) (rate(eightknot_query_stage_seconds_bucket{stage=\"$stage\"}[$__rate_interval])))",
@@ -570,7 +656,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "augur_prometheus_01"
+        "uid": "collectoss_prometheus_01"
       },
       "description": "95th percentile (p95) latency over time per query for stage $stage.",
       "fieldConfig": {
@@ -629,7 +715,7 @@
         "h": 9,
         "w": 12,
         "x": 12,
-        "y": 55
+        "y": 28
       },
       "id": 10,
       "options": {
@@ -652,7 +738,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "augur_prometheus_01"
+            "uid": "collectoss_prometheus_01"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le, query) (rate(eightknot_query_stage_seconds_bucket{stage=\"$stage\"}[$__rate_interval])))",

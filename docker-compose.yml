@@ -23,10 +23,6 @@ services:
 
   prometheus:
     image: prom/prometheus
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --storage.tsdb.path=/prometheus
-      - --storage.tsdb.retention.time=31d
     ports:
       - 9090:9090
     volumes:

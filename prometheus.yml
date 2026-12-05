@@ -21,7 +21,6 @@ scrape_configs:
     static_configs:
       - targets: ["prometheus-sql:9560"]
   - job_name: eightknot
-    metrics_path: /metrics
     authorization:
       type: Bearer
       credentials_file: /etc/prometheus/eightknot_metrics_token

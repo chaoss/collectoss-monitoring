@@ -33,7 +33,16 @@ Grafana in particular takes a hot sec to start up (probably about a minute) befo
 
 This is intended and designed to run independently of CollectOSS (by relying on the ports that the CollectOSS docker stack exposes). This makes it possible to take CollectOSS down and back up without affecting the monitoring stack other than creating a gap in the graphs where no data could be collected.
 
-Prometheus is configured with 31-day TSDB retention (`--storage.tsdb.retention.time=31d`) to support the 30-day search panels, which roughly doubles Prometheus storage usage for all scrape jobs compared to the 15-day default.
+Prometheus keeps 15 days of data by default, so the 8Knot dashboard's "Last 30 Days" panels only show the last 15 days. For the full 30 days, set retention to at least `31d` in `prometheus.yml`:
+
+```yaml
+storage:
+  tsdb:
+    retention:
+      time: 31d
+```
+
+Retention applies to every scrape job, so 31 days roughly doubles Prometheus storage compared to the default.
 
 
 ## Dashboards
