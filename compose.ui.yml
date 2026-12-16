@@ -1,0 +1,41 @@
+#SPDX-License-Identifier: MIT
+# Central side: Prometheus (stores the metrics) and Grafana (shows them).
+# Run this once, on the machine you want to view the dashboards from.
+# On its own: docker compose -f compose.ui.yml up -d
+services:
+  grafana:
+    image: grafana/grafana
+    ports:
+      - 3000:3000
+    env_file: .env
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USERNAME:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-password}
+      GF_LOG_LEVEL: error
+      DS_PROMETHEUS_COLLECTOSS: CollectOSS Postgres
+      # The Postgres data source can only point at one database, so it stays
+      # on the central machine's CollectOSS database.
+      POSTGRES_HOST: ${DB_HOST:-host.containers.internal}
+      POSTGRES_PORT: ${DB_PORT:-5432}
+      POSTGRES_DB: "${DATABASE_NAME:-augur}"
+      POSTGRES_USER: "${DB_USER:-augur}"
+      POSTGRES_PASS: "${DB_PASSWORD:-augur}"
+    volumes:
+      - ./gf_provisioning/dashboards:/etc/grafana/provisioning/dashboards:z
+      - ./gf_provisioning/datasources:/etc/grafana/provisioning/datasources:z
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - 9090:9090
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:z
+      - ./targets:/etc/prometheus/targets:z
+      - prometheus_data:/prometheus
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+volumes:
+  prometheus_data:

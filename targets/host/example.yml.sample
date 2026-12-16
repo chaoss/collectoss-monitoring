@@ -1,0 +1,4 @@
+# Copy to a file ending in .yml in this folder (for example db2.yml) and
+# replace the address with your measurement machine. Prometheus picks up
+# changes without a restart.
+- targets: ["192.0.2.10:9100"]

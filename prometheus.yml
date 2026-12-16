@@ -10,13 +10,22 @@ scrape_configs:
     scrape_interval: 1m
     static_configs:
       - targets: ["postgres-exporter:9187"]
+    # Measurement machines elsewhere: list them in targets/postgres/*.yml
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/postgres/*.yml"]
   - job_name: flower
     static_configs:
       - targets: ["host.containers.internal:5555"]
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/flower/*.yml"]
   - job_name: host
     static_configs:
       - targets: ["host.containers.internal:9100"]
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/host/*.yml"]
   - job_name: "Prometheus SQL"
     scrape_interval: 1m
     static_configs:
       - targets: ["prometheus-sql:9560"]
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/prometheus-sql/*.yml"]

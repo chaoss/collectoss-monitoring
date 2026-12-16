@@ -1,60 +1,12 @@
 #SPDX-License-Identifier: MIT
-services:
-  grafana:
-    image: grafana/grafana
-    ports:
-      - 3000:3000
-    env_file: .env
-    environment:
-      GF_SECURITY_ADMIN_USER: ${GRAFANA_USERNAME:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-password}
-      GF_LOG_LEVEL: error
-      DS_PROMETHEUS_COLLECTOSS: CollectOSS Postgres
-      POSTGRES_HOST: ${DB_HOST:-host.containers.internal}
-      POSTGRES_PORT: ${DB_PORT:-5432}
-      POSTGRES_DB: "${DATABASE_NAME:-augur}"
-      POSTGRES_USER: "${DB_USER:-augur}"
-      POSTGRES_PASS: "${DB_PASSWORD:-augur}"
-    volumes:
-      - ./gf_provisioning/dashboards:/etc/grafana/provisioning/dashboards:z
-      - ./gf_provisioning/datasources:/etc/grafana/provisioning/datasources:z
-    extra_hosts:
-      - "host.containers.internal:host-gateway"
-
-  prometheus:
-    image: prom/prometheus
-    ports:
-      - 9090:9090
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:z
-      - prometheus_data:/prometheus
-    extra_hosts:
-      - "host.containers.internal:host-gateway"
-
-  postgres-exporter:
-    image: quay.io/prometheuscommunity/postgres-exporter
-    entrypoint: /bin/postgres_exporter --no-collector.wal
-    env_file: .env
-    environment:
-      DATA_SOURCE_URI: "${DB_HOST:-host.containers.internal}:${DB_PORT:-5432}/${DATABASE_NAME:-augur}?sslmode=disable"
-      DATA_SOURCE_USER: "${DB_USER:-augur}"
-      DATA_SOURCE_PASS: "${DB_PASSWORD:-augur}"
-    extra_hosts:
-      - "host.containers.internal:host-gateway"
-
-  prometheus-sql:
-    image: ghcr.io/albertodonato/query-exporter:3.2.1
-    # ports:
-    #   - 9560:9560
-    environment:
-      DB_DSN: "postgresql+psycopg2://${DB_USER:-augur}:${DB_PASSWORD:-augur}@${DB_HOST:-host.containers.internal}:${DB_PORT:-5432}/${DATABASE_NAME:-augur}?sslmode=disable"
-    command:
-      - --config
-      - /etc/query-exporter/config.yaml
-    volumes:
-      - ./query-exporter:/etc/query-exporter:Z
-    extra_hosts:
-      - "host.containers.internal:host-gateway"
-
-volumes:
-  prometheus_data:
+# Single machine (the default): runs both halves of the stack together, so
+# `docker compose up -d` / `podman compose up -d` works the same as before.
+#
+# `include:` needs Docker Compose 2.20+ or podman-compose 1.1.0+. On older
+# versions, run the same stack with:
+#   podman-compose -f compose.measure.yml -f compose.ui.yml up -d
+#
+# To monitor several machines, see "Monitoring more than one machine" in the README.
+include:
+  - compose.measure.yml
+  - compose.ui.yml

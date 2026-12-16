@@ -1,1 +1,3 @@
 *.env
+# local scrape targets for extra machines (see targets/README.md)
+targets/*/*.yml

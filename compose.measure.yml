@@ -1,0 +1,34 @@
+#SPDX-License-Identifier: MIT
+# Measurement side: the exporters that read the CollectOSS database.
+# Run this on every machine that has a CollectOSS database to monitor.
+# On its own: docker compose -f compose.measure.yml up -d
+services:
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter
+    entrypoint: /bin/postgres_exporter --no-collector.wal
+    env_file: .env
+    environment:
+      DATA_SOURCE_URI: "${DB_HOST:-host.containers.internal}:${DB_PORT:-5432}/${DATABASE_NAME:-augur}?sslmode=disable"
+      DATA_SOURCE_USER: "${DB_USER:-augur}"
+      DATA_SOURCE_PASS: "${DB_PASSWORD:-augur}"
+    ports:
+      # Only reachable from this machine by default. To let a central
+      # Prometheus on another machine scrape it, set EXPORTER_BIND_ADDR
+      # (see "Monitoring more than one machine" in the README).
+      - "${EXPORTER_BIND_ADDR:-127.0.0.1}:${POSTGRES_EXPORTER_PORT:-9187}:9187"
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  prometheus-sql:
+    image: ghcr.io/albertodonato/query-exporter:3.2.1
+    environment:
+      DB_DSN: "postgresql+psycopg2://${DB_USER:-augur}:${DB_PASSWORD:-augur}@${DB_HOST:-host.containers.internal}:${DB_PORT:-5432}/${DATABASE_NAME:-augur}?sslmode=disable"
+    command:
+      - --config
+      - /etc/query-exporter/config.yaml
+    volumes:
+      - ./query-exporter:/etc/query-exporter:Z
+    ports:
+      - "${EXPORTER_BIND_ADDR:-127.0.0.1}:${QUERY_EXPORTER_PORT:-9560}:9560"
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
